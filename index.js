@@ -2,20 +2,34 @@
 const taskTitles = [];
 const taskComplete = [];
 
+// Helper function to validate task index
+function isValidTaskIndex(taskIndex) {
+  return Number.isInteger(taskIndex) && taskIndex >= 0 && taskIndex < taskTitles.length;
+}
+
 // Create a new task by adding to the arrays
 // A new task will be created as incomplete
 function newTask(title) {
+  if (typeof title !== "string" || title.trim() === "") {
+    throw new Error("Task title must be a non-empty string");
+  }
   taskTitles.push(title);
   taskComplete.push(false);
 }
 
 // Mark a task as complete by setting the task's status in the `taskComplete` array to `true`
 function completeTask(taskIndex) {
+  if (!isValidTaskIndex(taskIndex)) {
+    throw new Error(`Invalid task index: ${taskIndex}`);
+  }
   taskComplete[taskIndex] = true;
 }
 
 // Print the state of a task to the console in a nice readable way
 function logTaskState(taskIndex) {
+  if (!isValidTaskIndex(taskIndex)) {
+    throw new Error(`Invalid task index: ${taskIndex}`);
+  }
   const title = taskTitles[taskIndex];
   const complete = taskComplete[taskIndex];
   console.log(`${title} has${complete ? " " : " not "}been completed`);
